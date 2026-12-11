@@ -18,14 +18,10 @@ const socialLinks = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: FaLinkedinIn },
 ]
 
-// Cached so the year is computed when the page is rendered/revalidated,
-// which keeps the footer prerenderable with Cache Components enabled.
-async function CopyrightYear() {
-  'use cache'
-  return new Date().getFullYear()
-}
-
 const Footer = () => {
+  // Static export: the year is set at build time.
+  const year = new Date().getFullYear()
+
   return (
     <footer className="mt-auto w-full bg-[#111111] text-white">
       <div className="main-container pt-14 md:pt-20">
@@ -96,7 +92,7 @@ const Footer = () => {
         {/* Bottom row */}
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between md:mt-16">
           <p>
-            © <CopyrightYear /> Jijith R. Nair. All rights reserved.
+            © {year} Jijith R. Nair. All rights reserved.
           </p>
           <p>Designed with creativity and purpose.</p>
         </div>
