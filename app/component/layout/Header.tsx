@@ -1,0 +1,57 @@
+import Image from 'next/image'
+import Link from 'next/link'
+
+const navLinks = [
+  { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Contact', href: '#contact' },
+]
+
+const Header = () => {
+  return (
+    <header className="w-full">
+      <div className="main-container flex items-center justify-between py-5">
+        <Link href="/" aria-label="Jijith R Nair – Home" className="shrink-0">
+          <Image
+            src="/Logo/jijithrnair-logo.png"
+            alt="Jijith"
+            width={1905}
+            height={910}
+            loading="eager"
+            className="h-8 w-auto md:h-10 dark:hidden"
+          />
+          <Image
+            src="/Logo/jijithrnair-logo-white.png"
+            alt="Jijith"
+            width={1905}
+            height={910}
+            loading="eager"
+            className="hidden h-8 w-auto md:h-10 dark:block"
+          />
+        </Link>
+
+        <nav className="hidden md:block">
+          <ul className="flex items-center gap-8">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="transition-opacity hover:opacity-70">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <Link
+          href="#contact"
+          className="rounded-full bg-foreground px-6 py-2.5 text-background transition-opacity hover:opacity-80"
+        >
+          Let&apos;s Talk
+        </Link>
+      </div>
+    </header>
+  )
+}
+
+export default Header
