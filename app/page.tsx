@@ -4,6 +4,7 @@ import Services from './component/sections/home/Services'
 import Experience from './component/sections/home/Experience'
 import Tools from './component/sections/home/Tools'
 import Process from './component/sections/home/Process'
+import Cta from './component/sections/home/Cta'
 
 const page = () => {
   return (
@@ -14,6 +15,7 @@ const page = () => {
       <Experience />
       <Tools />
       <Process />
+      <Cta />
     </main>
   )
 }
