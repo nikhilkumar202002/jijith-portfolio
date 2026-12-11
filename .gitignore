@@ -39,3 +39,37 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# ------------------------------------------------------------------
+# Media & design assets (kept out of git; upload them to the server
+# alongside the build instead). Small site images in /public/Logo and
+# /public/Icons stay tracked because the site needs them to render.
+# ------------------------------------------------------------------
+/public/videos/
+*.mp4
+*.mov
+*.webm
+*.m4v
+*.avi
+*.mkv
+
+# design source / export files
+*.psd
+*.ai
+*.aep
+*.prproj
+*.cdr
+*.fig
+*.sketch
+*.xd
+*.zip
+*.rar
+
+# OS / editor
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# local Claude Code settings
+.claude/settings.local.json
