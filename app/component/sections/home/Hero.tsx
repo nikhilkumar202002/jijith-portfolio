@@ -12,14 +12,17 @@ type MarqueeRow = {
   outline?: boolean
 }
 
-const rows: MarqueeRow[] = [
-  { words: ['Design', 'Motion', 'Branding', 'Visual'], duration: 45 },
-  { words: ['Animation', 'UI/UX', 'Identity', 'Story'], duration: 55, reverse: true, outline: true },
-  { words: ['Motion', 'Design', 'Creative', 'Experience'], duration: 50 },
-  { words: ['Branding', 'Visual', 'Animation', 'Motion'], duration: 60, reverse: true, outline: true },
+const marquee: MarqueeRow = {
+  words: ['Design', 'Motion', 'Branding', 'Visual', 'Animation', 'Experience'],
+  duration: 60,
+}
+
+const stats = [
+  { value: '5+', label: 'Years of Experience' },
+  { value: 'Design + Motion', label: 'Creative Expertise' },
 ]
 
-const ease = [0.22, 1, 0.36, 1] as const
+const ease =[0.22, 1, 0.36, 1] as const
 
 const container: Variants = {
   hidden: {},
@@ -54,7 +57,7 @@ const MarqueeLine = ({ words, duration, reverse, outline }: MarqueeRow) => {
         {sequence.map((word, i) => (
           <span
             key={i}
-            className={`flex items-center gap-[0.35em] pr-[0.35em] text-[18vw] leading-[0.95] font-bold uppercase tracking-tight md:text-[11vw] ${
+            className={`flex items-center gap-[0.35em] pr-[0.35em] text-[38vw] leading-none font-bold uppercase tracking-tight md:text-[24vw] ${
               outline ? 'text-outline' : ''
             }`}
           >
@@ -73,11 +76,9 @@ const Hero = () => {
       {/* Infinite scrolling background */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 flex select-none flex-col justify-center gap-2 text-white/10"
+        className="pointer-events-none absolute inset-0 -z-10 flex select-none flex-col justify-center text-white/10"
       >
-        {rows.map((row, i) => (
-          <MarqueeLine key={i} {...row} />
-        ))}
+        <MarqueeLine {...marquee} />
       </div>
 
       {/* Vignette to keep the foreground readable */}
@@ -127,6 +128,27 @@ const Hero = () => {
             Hire me
           </Link>
         </motion.div>
+      </motion.div>
+
+      {/* Bottom stats */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.9, ease }}
+        className="absolute inset-x-0 bottom-6 md:bottom-10"
+      >
+        <ul className="main-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+          {stats.map((stat) => (
+            <li
+              key={stat.label}
+              className="flex items-center gap-2 text-xs md:gap-3 md:text-sm"
+            >
+              <span className="font-semibold text-white">{stat.value}</span>
+              <span aria-hidden="true" className="h-3 w-px bg-white/30" />
+              <span className="text-white/60">{stat.label}</span>
+            </li>
+          ))}
+        </ul>
       </motion.div>
     </section>
   )
