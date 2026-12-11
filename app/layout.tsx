@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Google_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./component/layout/Header";
+import Footer from "./component/layout/Footer";
 
 const googleSans = Google_Sans({
   variable: "--font-google-sans",
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );
