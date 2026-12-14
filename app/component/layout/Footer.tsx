@@ -1,20 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Mail } from 'lucide-react'
-import { FaBehance, FaLinkedinIn } from 'react-icons/fa6'
+import { socialLinks } from '@/app/data/contact'
 
 const quickLinks = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about-me' },
   { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Contact', href: '#contact' },
-]
-
-const socialLinks = [
-  { label: 'Behance', href: 'https://www.behance.net/jijithnair', icon: FaBehance },
-  { label: 'Email', href: 'mailto:hello@example.com', icon: Mail },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: FaLinkedinIn },
+  { label: 'Contact', href: '/contact-me' },
 ]
 
 const Footer = () => {
@@ -36,7 +29,7 @@ const Footer = () => {
           </Link>
 
           <Link
-            href="#contact"
+            href="/contact-me"
             className="bg-white px-5 py-2.5 text-sm font-medium text-black transition-opacity hover:opacity-80"
           >
             Let&apos;s Talk

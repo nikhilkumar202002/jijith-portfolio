@@ -4,7 +4,7 @@ import ServicesMenu from './ServicesMenu'
 
 const navLinks = [
   { label: 'Portfolio', href: '/portfolio' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: '/contact-me' },
 ]
 
 const Header = () => {
@@ -49,7 +49,7 @@ const Header = () => {
         </nav>
 
         <Link
-          href="#contact"
+          href="/contact-me"
           className="rounded-full bg-foreground px-6 py-2.5 text-background transition-opacity hover:opacity-80"
         >
           Let&apos;s Talk

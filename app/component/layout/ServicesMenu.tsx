@@ -112,7 +112,7 @@ const ServicesMenu = () => {
                   </p>
                 </div>
                 <Link
-                  href="#contact"
+                  href="/contact-me"
                   onClick={() => setOpen(false)}
                   className="group mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground"
                 >

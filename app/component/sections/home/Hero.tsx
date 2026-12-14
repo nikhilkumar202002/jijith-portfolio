@@ -118,7 +118,7 @@ const Hero = () => {
             />
           </Link>
           <Link
-            href="#contact"
+            href="/contact-me"
             className="inline-flex items-center gap-2 rounded-full border border-white/30 px-7 py-3.5 font-medium text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
           >
             Hire me

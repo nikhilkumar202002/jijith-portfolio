@@ -96,7 +96,7 @@ const ServiceList = () => {
                     </div>
 
                     <Link
-                      href="#contact"
+                      href="/contact-me"
                       className="group/cta inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-transform duration-300 hover:scale-[1.03]"
                     >
                       Start a project

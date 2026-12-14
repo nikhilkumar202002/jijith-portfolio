@@ -46,7 +46,7 @@ const Cta = () => {
             />
           </Link>
           <Link
-            href="#contact"
+            href="/contact-me"
             className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-medium text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
           >
             Let&apos;s Talk
