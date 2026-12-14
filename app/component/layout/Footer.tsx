@@ -19,7 +19,7 @@ const Footer = () => {
         <div className="flex items-center justify-between gap-6">
           <Link href="/" aria-label="Jijith R Nair – Home" className="flex items-start gap-0.5">
             <Image
-              src="/Logo/jijithrnair-logo-white.png"
+              src="/Logo/jijithrnair-logo-white.png?v=20261214"
               alt="Jijith"
               width={1905}
               height={910}

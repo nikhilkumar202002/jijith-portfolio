@@ -13,7 +13,7 @@ const Header = () => {
       <div className="main-container flex items-center justify-between py-5">
         <Link href="/" aria-label="Jijith R Nair – Home" className="shrink-0">
           <Image
-            src="/Logo/jijithrnair-logo.png"
+            src="/Logo/jijithrnair-logo.png?v=20261214"
             alt="Jijith"
             width={1905}
             height={910}
@@ -21,7 +21,7 @@ const Header = () => {
             className="h-5 w-auto md:h-7 dark:hidden"
           />
           <Image
-            src="/Logo/jijithrnair-logo-white.png"
+            src="/Logo/jijithrnair-logo-white.png?v=20261214"
             alt="Jijith"
             width={1905}
             height={910}
