@@ -6,8 +6,6 @@ import { ArrowUpRight } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { services } from '@/app/data/services'
 
-// Pinned horizontal scrolling is used from this width up; below it the
-// cards fall back to a native swipeable row.
 const PIN_QUERY = '(min-width: 768px)'
 
 const Services = () => {
@@ -15,7 +13,6 @@ const Services = () => {
   const viewportRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLUListElement>(null)
 
-  // How far (px) the card track must move to show its last card.
   const [distance, setDistance] = useState(0)
 
   useEffect(() => {
@@ -55,8 +52,7 @@ const Services = () => {
     <section
       ref={sectionRef}
       id="services"
-      className="relative w-full"
-      // Extra height = horizontal distance, so one px of vertical scroll moves the cards one px.
+      className="relative w-full overflow-x-clip"
       style={pinned ? { height: `calc(100svh + ${distance}px)` } : undefined}
     >
       <div
@@ -64,7 +60,6 @@ const Services = () => {
           pinned ? 'sticky top-0 h-svh overflow-hidden' : ''
         }`}
       >
-        {/* Heading: two columns */}
         <div className="main-container grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
           <h2 className="text-[clamp(2rem,4.5vw,4rem)] leading-[1.05] font-semibold tracking-tight">
             Creative solutions that <br className="hidden sm:block" />
@@ -88,7 +83,6 @@ const Services = () => {
           </div>
         </div>
 
-        {/* Cards */}
         <div
           ref={viewportRef}
           className="overflow-x-auto [scrollbar-width:none] md:overflow-visible [&::-webkit-scrollbar]:hidden"

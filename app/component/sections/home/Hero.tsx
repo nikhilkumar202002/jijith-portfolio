@@ -14,7 +14,7 @@ type MarqueeRow = {
 
 const marquee: MarqueeRow = {
   words: ['Design', 'Motion', 'Branding', 'Visual', 'Animation', 'Experience'],
-  duration: 60,
+  duration: 200,
 }
 
 const stats = [
@@ -40,7 +40,6 @@ const fadeUp: Variants = {
 }
 
 const MarqueeLine = ({ words, duration, reverse, outline }: MarqueeRow) => {
-  // Render the sequence twice so translating by -50% loops seamlessly.
   const sequence = [...words, ...words]
 
   return (
@@ -73,7 +72,6 @@ const MarqueeLine = ({ words, duration, reverse, outline }: MarqueeRow) => {
 const Hero = () => {
   return (
     <section className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-[#0a0a0a] text-white">
-      {/* Infinite scrolling background */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 flex select-none flex-col justify-center text-white/10"
@@ -81,13 +79,11 @@ const Hero = () => {
         <MarqueeLine {...marquee} />
       </div>
 
-      {/* Vignette to keep the foreground readable */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(10,10,10,0.85)_0%,rgba(10,10,10,0.4)_55%,transparent_100%)]"
       />
 
-      {/* Foreground content */}
       <motion.div
         variants={container}
         initial="hidden"
@@ -130,7 +126,6 @@ const Hero = () => {
         </motion.div>
       </motion.div>
 
-      {/* Bottom stats */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

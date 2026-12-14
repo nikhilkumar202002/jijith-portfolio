@@ -8,7 +8,6 @@ type Job = {
   role: string
   company: string
   period: string
-  /** Short range shown in the vertical pill. */
   range: string
   description: string
   icon: LucideIcon
@@ -44,7 +43,6 @@ const jobs: Job[] = [
   },
 ]
 
-// Staggered desktop positions (left offset), alternating sides like a zig-zag.
 const offsets = ['lg:ml-0', 'lg:ml-[52%]', 'lg:ml-[10%]']
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -52,7 +50,6 @@ const CORNER = 14
 
 type Connector = { line: string; arrow: string }
 
-/** Builds a dashed elbow path from card `a` to the top-centre of card `b`. */
 const buildConnector = (a: HTMLElement, b: HTMLElement): Connector => {
   const aLeft = a.offsetLeft
   const aRight = aLeft + a.offsetWidth
@@ -85,7 +82,6 @@ const Experience = () => {
     const timeline = timelineRef.current
     if (!timeline) return
 
-    // offsetLeft/Top ignore CSS transforms, so entrance animations don't skew the lines.
     const measure = () => {
       const cards = cardRefs.current.filter((c): c is HTMLElement => c !== null)
       setConnectors(cards.slice(0, -1).map((card, i) => buildConnector(card, cards[i + 1])))
@@ -100,7 +96,6 @@ const Experience = () => {
   return (
     <section id="experience" className="w-full py-24 md:py-32">
       <div className="main-container">
-        {/* Header */}
         <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <h2 className="max-w-3xl text-[clamp(2rem,4.5vw,4rem)] leading-[1.1] font-semibold tracking-tight">
             Experience that shapes creativity.
@@ -116,9 +111,7 @@ const Experience = () => {
           </div>
         </div>
 
-        {/* Timeline */}
         <div ref={timelineRef} className="relative mt-16 md:mt-20">
-          {/* Desktop connectors */}
           <svg
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 hidden h-full w-full overflow-visible text-foreground/40 lg:block"
@@ -151,7 +144,6 @@ const Experience = () => {
                     highlighted ? 'bg-foreground/[0.06]' : 'bg-foreground/[0.03]'
                   }`}
                 >
-                  {/* Vertical date pill */}
                   <div
                     className={`flex w-12 shrink-0 items-center justify-center rounded-full py-5 ${
                       highlighted
@@ -164,7 +156,6 @@ const Experience = () => {
                     </span>
                   </div>
 
-                  {/* Content */}
                   <div className="flex flex-1 flex-col py-2 pr-2">
                     <div className="flex items-center gap-3">
                       <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background">
@@ -183,7 +174,6 @@ const Experience = () => {
                     </p>
                   </div>
 
-                  {/* Mobile connector */}
                   {i < jobs.length - 1 && (
                     <span
                       aria-hidden="true"

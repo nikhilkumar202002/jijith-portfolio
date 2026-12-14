@@ -3,13 +3,10 @@ import { ArrowUpRight } from 'lucide-react'
 
 const Cta = () => {
   return (
-    // clip-path clips the fixed video to this section, so the section acts as a
-    // window that scrolls over a video that stays fixed to the viewport.
     <section
       id="cta"
       className="relative flex min-h-svh w-full items-center overflow-hidden text-white [clip-path:inset(0)]"
     >
-      {/* Fixed background video */}
       <video
         className="pointer-events-none fixed inset-0 -z-10 h-svh w-full object-cover"
         src="/videos/cta-section.mp4"
@@ -21,7 +18,6 @@ const Cta = () => {
         aria-hidden="true"
       />
 
-      {/* Overlay for text contrast */}
       <div
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/50 to-black/70"

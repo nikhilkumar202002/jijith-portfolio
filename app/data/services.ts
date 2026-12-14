@@ -11,7 +11,6 @@ import {
 export type Service = {
   title: string
   description: string
-  /** Short line used in the header mega menu. */
   summary: string
   href: string
   icon: LucideIcon

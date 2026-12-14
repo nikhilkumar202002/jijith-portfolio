@@ -25,7 +25,6 @@ body {
   font-family: var(--font-google-sans), Arial, Helvetica, sans-serif;
 }
 
-/* Common layout container: 20px mobile, 45px tablet, 95px desktop */
 @utility main-container {
   width: 100%;
   margin-inline: auto;
@@ -40,7 +39,6 @@ body {
   }
 }
 
-/* Infinite horizontal marquee (content must be rendered twice) */
 @theme {
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
 
@@ -65,7 +63,6 @@ body {
   }
 }
 
-/* Dashed connector lines that appear to flow along their path */
 @keyframes dash-flow {
   to {
     stroke-dashoffset: -20;

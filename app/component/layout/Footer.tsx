@@ -11,7 +11,6 @@ const quickLinks = [
   { label: 'Contact', href: '#contact' },
 ]
 
-// TODO: replace the placeholder URLs with the real profile links and email address.
 const socialLinks = [
   { label: 'Behance', href: 'https://www.behance.net/jijithnair', icon: FaBehance },
   { label: 'Email', href: 'mailto:hello@example.com', icon: Mail },
@@ -19,13 +18,11 @@ const socialLinks = [
 ]
 
 const Footer = () => {
-  // Static export: the year is set at build time.
   const year = new Date().getFullYear()
 
   return (
     <footer className="mt-auto w-full bg-[#111111] text-white">
       <div className="main-container pt-14 md:pt-20">
-        {/* Top row: logo + CTA */}
         <div className="flex items-center justify-between gap-6">
           <Link href="/" aria-label="Jijith R Nair – Home" className="flex items-start gap-0.5">
             <Image
@@ -46,7 +43,6 @@ const Footer = () => {
           </Link>
         </div>
 
-        {/* Middle row: tagline + link columns */}
         <div className="mt-10 grid gap-10 md:mt-12 md:grid-cols-[1fr_auto] md:gap-16">
           <div className="max-w-xs text-sm leading-relaxed text-white/70">
             <p className="text-white">Multimedia Designer &amp; Visual Storyteller.</p>
@@ -89,7 +85,6 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* Bottom row */}
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between md:mt-16">
           <p>
             © {year} Jijith R. Nair. All rights reserved.

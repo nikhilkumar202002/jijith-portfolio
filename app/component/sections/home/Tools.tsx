@@ -29,7 +29,6 @@ const ease = [0.22, 1, 0.36, 1] as const
 const Tools = () => {
   return (
     <section id="tools" className="w-full overflow-hidden py-24 md:py-32">
-      {/* Heading: two columns */}
       <div className="main-container grid gap-6 md:grid-cols-2 md:items-end md:gap-12">
         <h2 className="text-[clamp(2rem,4.5vw,4rem)] leading-[1.05] font-semibold tracking-tight">
           The tools behind <br className="hidden sm:block" />
@@ -41,7 +40,6 @@ const Tools = () => {
         </p>
       </div>
 
-      {/* Tool logos */}
       <div className="main-container mt-14 md:mt-20">
         <ul className="grid grid-cols-5 gap-3 md:gap-6">
           {tools.map(({ name, src }, i) => (
@@ -67,7 +65,6 @@ const Tools = () => {
         </ul>
       </div>
 
-      {/* Core competencies */}
       <div className="mt-16 md:mt-24">
         <p className="main-container mb-6 text-xs font-medium tracking-[0.3em] text-foreground/60 uppercase md:mb-8 md:text-sm">
           Core competencies
@@ -83,7 +80,6 @@ const Tools = () => {
           aria-hidden="true"
           className="flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]"
         >
-          {/* Rendered twice so the -50% translate loops seamlessly. */}
           <div
             className="flex w-max animate-marquee gap-3 pr-3 md:gap-4 md:pr-4"
             style={{ ['--marquee-duration' as string]: '40s' }}

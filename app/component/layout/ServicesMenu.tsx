@@ -28,7 +28,6 @@ const ServicesMenu = () => {
     closeTimer.current = setTimeout(() => setOpen(false), CLOSE_DELAY)
   }
 
-  // Close on Escape and on clicks outside the menu.
   useEffect(() => {
     if (!open) return
 
