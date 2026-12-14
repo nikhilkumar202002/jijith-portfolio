@@ -5,9 +5,9 @@ import { FaBehance, FaLinkedinIn } from 'react-icons/fa6'
 
 const quickLinks = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
-  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'About', href: '/about-me' },
+  { label: 'Services', href: '/#services' },
+  { label: 'Portfolio', href: '/#portfolio' },
   { label: 'Contact', href: '#contact' },
 ]
 

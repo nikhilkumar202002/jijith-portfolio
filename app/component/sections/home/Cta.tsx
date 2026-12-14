@@ -36,7 +36,7 @@ const Cta = () => {
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
           <Link
-            href="#portfolio"
+            href="/#portfolio"
             className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
           >
             Explore my work

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ServicesMenu from './ServicesMenu'
 
 const navLinks = [
-  { label: 'Portfolio', href: '#portfolio' },
+  { label: 'Portfolio', href: '/#portfolio' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -33,7 +33,7 @@ const Header = () => {
         <nav className="hidden md:block">
           <ul className="flex items-center gap-8">
             <li>
-              <Link href="#about" className="transition-opacity hover:opacity-70">
+              <Link href="/about-me" className="transition-opacity hover:opacity-70">
                 About
               </Link>
             </li>
