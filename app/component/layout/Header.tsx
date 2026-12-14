@@ -18,7 +18,7 @@ const Header = () => {
             width={1905}
             height={910}
             loading="eager"
-            className="h-8 w-auto md:h-10 dark:hidden"
+            className="h-6 w-auto md:h-8 dark:hidden"
           />
           <Image
             src="/Logo/jijithrnair-logo-white.png"
@@ -26,7 +26,7 @@ const Header = () => {
             width={1905}
             height={910}
             loading="eager"
-            className="hidden h-8 w-auto md:h-10 dark:block"
+            className="hidden h-6 w-auto md:h-8 dark:block"
           />
         </Link>
 

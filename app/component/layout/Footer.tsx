@@ -13,7 +13,7 @@ const quickLinks = [
 
 // TODO: replace the placeholder URLs with the real profile links and email address.
 const socialLinks = [
-  { label: 'Behance', href: 'https://www.behance.net/', icon: FaBehance },
+  { label: 'Behance', href: 'https://www.behance.net/jijithnair', icon: FaBehance },
   { label: 'Email', href: 'mailto:hello@example.com', icon: Mail },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/', icon: FaLinkedinIn },
 ]
