@@ -3,7 +3,7 @@ import Link from 'next/link'
 import ServicesMenu from './ServicesMenu'
 
 const navLinks = [
-  { label: 'Portfolio', href: '/#portfolio' },
+  { label: 'Portfolio', href: '/portfolio' },
   { label: 'Contact', href: '#contact' },
 ]
 

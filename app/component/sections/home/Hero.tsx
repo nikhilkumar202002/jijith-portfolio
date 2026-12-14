@@ -14,7 +14,7 @@ type MarqueeRow = {
 
 const marquee: MarqueeRow = {
   words: ['Design', 'Motion', 'Branding', 'Visual', 'Animation', 'Experience'],
-  duration: 200,
+  duration: 320,
 }
 
 const stats = [
