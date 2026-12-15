@@ -4,8 +4,11 @@ import Link from 'next/link'
 import { useRef } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
-import { projects } from '@/app/data/projects'
+import { usePortfolio } from '@/app/lib/hooks'
 import ParallaxGrid from '../portfolio/ParallaxGrid'
+import PortfolioStatus from '../portfolio/PortfolioStatus'
+
+const HOME_LIMIT = 6
 
 const HeadingWord = ({
   word,
@@ -39,6 +42,9 @@ const headingWords = ['Ideas.', 'Design.', 'Impact.']
 
 const Portfolio = () => {
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const { status, data: videos } = usePortfolio()
+  const featured = videos?.filter((video) => video.is_featured) ?? []
+  const items = (featured.length ? featured : (videos ?? [])).slice(0, HOME_LIMIT)
 
   const { scrollYProgress: headingProgress } = useScroll({
     target: headingRef,
@@ -73,7 +79,11 @@ const Portfolio = () => {
       </div>
 
       <div className="main-container mt-16 md:mt-24">
-        <ParallaxGrid items={projects} />
+        {status === 'success' && items.length > 0 ? (
+          <ParallaxGrid items={items} />
+        ) : (
+          <PortfolioStatus status={status} empty={items.length === 0} />
+        )}
       </div>
 
       <div className="main-container flex justify-center">

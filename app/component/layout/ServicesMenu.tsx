@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { services } from '@/app/data/services'
+import { serviceIcon } from '@/app/data/serviceIcons'
+import { useServices } from '@/app/lib/hooks'
 
 const CLOSE_DELAY = 150
 
@@ -13,6 +14,7 @@ const ServicesMenu = () => {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const rootRef = useRef<HTMLLIElement>(null)
   const panelId = useId()
+  const { status, data: services } = useServices()
 
   const cancelClose = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current)
@@ -83,25 +85,51 @@ const ServicesMenu = () => {
           >
             <div className="main-container grid gap-8 py-10 lg:grid-cols-[1fr_320px]">
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {services.map(({ title, summary, href, icon: Icon }) => (
-                  <li key={title}>
-                    <Link
-                      href={href}
-                      onClick={() => setOpen(false)}
-                      className="group flex gap-4 rounded-2xl p-4 transition-colors hover:bg-foreground/5"
-                    >
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-foreground/10 transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
-                        <Icon size={20} strokeWidth={1.75} />
-                      </span>
-                      <span>
-                        <span className="block font-medium">{title}</span>
-                        <span className="mt-1 block text-sm text-foreground/60">
-                          {summary}
+                {status === 'success' && services.length > 0
+                  ? services.map(({ slug, name, description, anchor }) => {
+                      const Icon = serviceIcon(slug)
+                      return (
+                        <li key={slug}>
+                          <Link
+                            href={anchor}
+                            onClick={() => setOpen(false)}
+                            className="group flex gap-4 rounded-2xl p-4 transition-colors hover:bg-foreground/5"
+                          >
+                            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-foreground/10 transition-colors group-hover:border-foreground group-hover:bg-foreground group-hover:text-background">
+                              <Icon size={20} strokeWidth={1.75} />
+                            </span>
+                            <span>
+                              <span className="block font-medium">{name}</span>
+                              {description && (
+                                <span className="mt-1 line-clamp-2 text-sm text-foreground/60">
+                                  {description}
+                                </span>
+                              )}
+                            </span>
+                          </Link>
+                        </li>
+                      )
+                    })
+                  : status !== 'loading'
+                    ? (
+                        <li className="p-4 text-sm text-foreground/60">
+                          {status === 'error'
+                            ? 'Services could not be loaded right now.'
+                            : 'Services will be listed here soon.'}{' '}
+                          <Link href="/services" onClick={() => setOpen(false)} className="underline">
+                            View the services page
+                          </Link>
+                        </li>
+                      )
+                    : Array.from({ length: 6 }, (_, i) => (
+                      <li key={i} aria-hidden="true" className="flex animate-pulse gap-4 p-4">
+                        <span className="size-11 shrink-0 rounded-xl bg-foreground/10" />
+                        <span className="flex flex-1 flex-col gap-2 pt-1">
+                          <span className="h-4 w-2/3 rounded bg-foreground/10" />
+                          <span className="h-3 w-full rounded bg-foreground/10" />
                         </span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                      </li>
+                    ))}
               </ul>
 
               <div className="flex flex-col justify-between rounded-2xl bg-foreground p-6 text-background">

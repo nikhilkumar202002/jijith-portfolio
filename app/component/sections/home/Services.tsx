@@ -4,9 +4,13 @@ import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
-import { services } from '@/app/data/services'
+import { serviceIcon } from '@/app/data/serviceIcons'
+import { useServices } from '@/app/lib/hooks'
 
 const PIN_QUERY = '(min-width: 768px)'
+
+const cardClass =
+  'flex h-[340px] w-[80vw] max-w-[380px] shrink-0 snap-start scroll-ml-5 flex-col justify-between rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-7 md:h-[380px] md:w-[380px] md:p-8'
 
 const Services = () => {
   const sectionRef = useRef<HTMLElement>(null)
@@ -14,6 +18,7 @@ const Services = () => {
   const trackRef = useRef<HTMLUListElement>(null)
 
   const [distance, setDistance] = useState(0)
+  const { status, data: services } = useServices()
 
   useEffect(() => {
     const media = window.matchMedia(PIN_QUERY)
@@ -83,6 +88,14 @@ const Services = () => {
           </div>
         </div>
 
+        {(status === 'error' || services?.length === 0) && (
+          <p className="main-container text-foreground/60">
+            {status === 'error'
+              ? 'Services could not be loaded right now. Please refresh the page.'
+              : 'Services will be listed here soon.'}
+          </p>
+        )}
+
         <div
           ref={viewportRef}
           className="overflow-x-auto [scrollbar-width:none] md:overflow-visible [&::-webkit-scrollbar]:hidden"
@@ -92,28 +105,46 @@ const Services = () => {
             style={{ x }}
             className="flex w-max snap-x snap-mandatory gap-5 px-5 md:snap-none md:gap-6 md:px-[45px] lg:px-[95px]"
           >
-            {services.map(({ title, description, icon: Icon }, i) => (
-              <li
-                key={title}
-                className="group flex h-[340px] w-[80vw] max-w-[380px] shrink-0 snap-start scroll-ml-5 flex-col justify-between rounded-3xl border border-foreground/10 bg-foreground/[0.03] p-7 transition-colors duration-300 hover:border-foreground/30 md:h-[380px] md:w-[380px] md:p-8"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium text-foreground/50">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="flex size-12 items-center justify-center rounded-full border border-foreground/10 transition-colors duration-300 group-hover:bg-foreground group-hover:text-background">
-                    <Icon size={20} strokeWidth={1.75} />
-                  </span>
-                </div>
+            {status === 'success'
+              ? services.map(({ slug, name, description }, i) => {
+                  const Icon = serviceIcon(slug)
+                  return (
+                    <li
+                      key={slug}
+                      className={`group ${cardClass} transition-colors duration-300 hover:border-foreground/30`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-medium text-foreground/50">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span className="flex size-12 items-center justify-center rounded-full border border-foreground/10 transition-colors duration-300 group-hover:bg-foreground group-hover:text-background">
+                          <Icon size={20} strokeWidth={1.75} />
+                        </span>
+                      </div>
 
-                <div>
-                  <h3 className="text-2xl font-semibold tracking-tight md:text-[1.75rem]">
-                    {title}
-                  </h3>
-                  <p className="mt-3 text-foreground/60">{description}</p>
-                </div>
-              </li>
-            ))}
+                      <div>
+                        <h3 className="text-2xl font-semibold tracking-tight md:text-[1.75rem]">
+                          {name}
+                        </h3>
+                        <p className="mt-3 line-clamp-4 text-foreground/60">{description}</p>
+                      </div>
+                    </li>
+                  )
+                })
+              : status === 'loading' &&
+                Array.from({ length: 4 }, (_, i) => (
+                  <li key={i} aria-hidden="true" className={`${cardClass} animate-pulse`}>
+                    <div className="flex items-center justify-between">
+                      <span className="h-4 w-6 rounded bg-foreground/10" />
+                      <span className="size-12 rounded-full bg-foreground/10" />
+                    </div>
+                    <div className="flex flex-col gap-3">
+                      <span className="h-7 w-2/3 rounded bg-foreground/10" />
+                      <span className="h-4 w-full rounded bg-foreground/10" />
+                      <span className="h-4 w-5/6 rounded bg-foreground/10" />
+                    </div>
+                  </li>
+                ))}
           </motion.ul>
         </div>
       </div>

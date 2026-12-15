@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Play } from 'lucide-react'
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
-import type { Project } from '@/app/data/projects'
+import type { ApiPortfolioVideo } from '@/app/lib/api'
+import VideoLightbox from './VideoLightbox'
 
 const COLUMN_TRAVEL: [number, number][] = [
   [0, -120],
@@ -23,7 +25,15 @@ const useColumnCount = () =>
     () => 3
   )
 
-const VideoCard = ({ project, index }: { project: Project; index: number }) => {
+const VideoCard = ({
+  project,
+  index,
+  onOpen,
+}: {
+  project: ApiPortfolioVideo
+  index: number
+  onOpen: (index: number) => void
+}) => {
   const cardRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
 
@@ -77,22 +87,25 @@ const VideoCard = ({ project, index }: { project: Project; index: number }) => {
         ref={videoRef}
         style={{ y: videoY }}
         className="absolute inset-0 h-full w-full scale-[1.18] object-cover transition-[scale] duration-700 group-hover:scale-[1.24] motion-reduce:transform-none!"
-        src={encodeURI(project.src)}
+        src={project.video_url}
+        poster={project.thumbnail_url ?? undefined}
         muted
         loop
         playsInline
         preload="none"
-        aria-label={`${project.title} – ${project.category}`}
+        aria-hidden="true"
       />
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 pt-16 text-white md:p-6 md:pt-24">
-        <span className="text-xs font-medium text-white/60">
-          {String(index + 1).padStart(2, '0')} · {project.category}
+      <button
+        type="button"
+        onClick={() => onOpen(index)}
+        aria-label={`Play ${project.title} full screen`}
+        className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center focus-visible:outline-none"
+      >
+        <span className="flex size-14 scale-90 items-center justify-center rounded-full bg-white/20 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 md:size-16">
+          <Play size={22} fill="currentColor" className="translate-x-0.5" />
         </span>
-        <h3 className="mt-1 text-base font-semibold tracking-tight md:text-xl">
-          {project.title}
-        </h3>
-      </div>
+      </button>
     </motion.article>
   )
 }
@@ -101,25 +114,28 @@ const Column = ({
   items,
   progress,
   travel,
+  onOpen,
 }: {
-  items: { project: Project; index: number }[]
+  items: { project: ApiPortfolioVideo; index: number }[]
   progress: MotionValue<number>
   travel: [number, number]
+  onOpen: (index: number) => void
 }) => {
   const y = useTransform(progress, [0, 1], travel)
 
   return (
     <motion.div style={{ y }} className="flex flex-col gap-6 md:gap-10 lg:gap-14 motion-reduce:transform-none!">
       {items.map(({ project, index }) => (
-        <VideoCard key={project.src} project={project} index={index} />
+        <VideoCard key={project.id} project={project} index={index} onOpen={onOpen} />
       ))}
     </motion.div>
   )
 }
 
-const ParallaxGrid = ({ items }: { items: Project[] }) => {
+const ParallaxGrid = ({ items }: { items: ApiPortfolioVideo[] }) => {
   const gridRef = useRef<HTMLDivElement>(null)
   const columnCount = useColumnCount()
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   const { scrollYProgress } = useScroll({
     target: gridRef,
@@ -143,8 +159,16 @@ const ParallaxGrid = ({ items }: { items: Project[] }) => {
           items={column}
           progress={scrollYProgress}
           travel={COLUMN_TRAVEL[c]}
+          onOpen={setOpenIndex}
         />
       ))}
+
+      <VideoLightbox
+        items={items}
+        index={openIndex}
+        onClose={() => setOpenIndex(null)}
+        onChange={setOpenIndex}
+      />
     </div>
   )
 }

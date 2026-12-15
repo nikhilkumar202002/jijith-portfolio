@@ -1,7 +1,8 @@
 'use client'
 
 import { motion, type Variants } from 'motion/react'
-import { projects } from '@/app/data/projects'
+import { usePortfolio } from '@/app/lib/hooks'
+import type { ApiPortfolioVideo } from '@/app/lib/api'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -22,7 +23,7 @@ const fadeUp: Variants = {
 
 const lines = ['Designer. Animator.', 'Visual Storyteller.']
 
-const ReelsMarquee = () => (
+const ReelsMarquee = ({ videos }: { videos: ApiPortfolioVideo[] }) => (
   <div
     aria-hidden="true"
     className="group flex overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
@@ -31,14 +32,15 @@ const ReelsMarquee = () => (
       className="flex w-max animate-marquee gap-3 pr-3 group-hover:[animation-play-state:paused] md:gap-5 md:pr-5"
       style={{ ['--marquee-duration' as string]: '45s' }}
     >
-      {[...projects, ...projects].map(({ title, src }, i) => (
+      {[...videos, ...videos].map(({ id, title, video_url, thumbnail_url }, i) => (
         <div
-          key={i}
+          key={`${id}-${i}`}
           className="relative aspect-[9/16] w-[150px] shrink-0 overflow-hidden rounded-2xl bg-neutral-900 md:w-[210px] md:rounded-3xl"
         >
           <video
             className="h-full w-full object-cover"
-            src={src}
+            src={video_url}
+            poster={thumbnail_url ?? undefined}
             title={title}
             autoPlay
             muted
@@ -53,6 +55,8 @@ const ReelsMarquee = () => (
 )
 
 const AboutHero = () => {
+  const { data: videos } = usePortfolio()
+
   return (
     <section className="relative isolate overflow-hidden bg-[#0a0a0a] pb-20 text-white md:pb-28">
       <motion.div
@@ -82,13 +86,15 @@ const AboutHero = () => {
         </h1>
       </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.8, ease }}
-      >
-        <ReelsMarquee />
-      </motion.div>
+      {videos && videos.length > 0 && (
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, delay: 0.3, ease }}
+        >
+          <ReelsMarquee videos={videos} />
+        </motion.div>
+      )}
     </section>
   )
 }

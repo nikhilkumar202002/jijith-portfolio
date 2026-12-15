@@ -1,10 +1,11 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
-import { services } from '@/app/data/services'
 import { CONTACT_EMAIL, socialLinks } from '@/app/data/contact'
+import { getSettings } from '@/app/lib/api'
+import { useServices } from '@/app/lib/hooks'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -13,6 +14,25 @@ const fieldClass =
 
 const ContactSection = () => {
   const [sent, setSent] = useState(false)
+  const [email, setEmail] = useState(CONTACT_EMAIL)
+  const [phone, setPhone] = useState<string | null>(null)
+  const { data: services } = useServices()
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
+
+    getSettings({ signal })
+      .then((settings) => {
+        if (settings.email) setEmail(settings.email)
+        setPhone(settings.phone)
+      })
+      .catch((error) => {
+        if (!signal.aborted) console.error('Failed to load contact settings', error)
+      })
+
+    return () => controller.abort()
+  }, [])
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -26,7 +46,7 @@ const ContactSection = () => {
     const body = [`Name: ${name}`, `Email: ${email}`, ...(service ? [`Service: ${service}`] : []), '', message]
       .join('\n')
 
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
       subject
     )}&body=${encodeURIComponent(body)}`
     setSent(true)
@@ -54,13 +74,13 @@ const ContactSection = () => {
           </div>
 
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
+            href={`mailto:${email}`}
             className="group flex items-center justify-between gap-4 rounded-3xl bg-foreground p-6 text-background md:p-8"
           >
             <span>
               <span className="block text-sm text-background/60">Email me directly</span>
               <span className="mt-1 block text-xl font-semibold break-all md:text-2xl">
-                {CONTACT_EMAIL}
+                {email}
               </span>
             </span>
             <ArrowUpRight
@@ -68,6 +88,22 @@ const ContactSection = () => {
               className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
           </a>
+
+          {phone && (
+            <a
+              href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+              className="group -mt-6 flex items-center justify-between gap-4 rounded-3xl border border-foreground/15 p-6 transition-colors duration-300 hover:border-foreground md:p-8"
+            >
+              <span>
+                <span className="block text-sm text-foreground/60">Or give me a call</span>
+                <span className="mt-1 block text-xl font-semibold md:text-2xl">{phone}</span>
+              </span>
+              <ArrowUpRight
+                size={24}
+                className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          )}
 
           <div>
             <p className="text-xs font-medium tracking-[0.3em] text-foreground/50 uppercase">
@@ -123,9 +159,9 @@ const ContactSection = () => {
             <span className="text-sm font-medium">What do you need?</span>
             <select name="service" defaultValue="" className={`${fieldClass} appearance-none`}>
               <option value="">Select a service</option>
-              {services.map(({ title }) => (
-                <option key={title} value={title}>
-                  {title}
+              {services?.map(({ slug, name }) => (
+                <option key={slug} value={name}>
+                  {name}
                 </option>
               ))}
               <option value="Something else">Something else</option>
