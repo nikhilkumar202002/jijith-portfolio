@@ -3,6 +3,7 @@
 import { motion, type Variants } from 'motion/react'
 import { usePortfolio } from '@/app/lib/hooks'
 import type { ApiPortfolioVideo } from '@/app/lib/api'
+import CvDownloadButton from '../../ui/CvDownloadButton'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -95,6 +96,10 @@ const AboutHero = () => {
             </span>
           ))}
         </h1>
+
+        <motion.div variants={fadeUp} className="mt-10 min-h-[54px]">
+          <CvDownloadButton className="border-white/30 text-white hover:border-white hover:bg-white hover:text-black" />
+        </motion.div>
       </motion.div>
 
       {videos && videos.length > 0 && (
