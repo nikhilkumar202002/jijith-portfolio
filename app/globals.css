@@ -298,3 +298,55 @@ body {
   }
 }
 
+
+/* ── Sheen: soft grey copy with a glint sweeping through it ─────────── */
+@utility sheen {
+  --sheen-base: #8c8c8c;
+  --sheen-mid: #5a5a5a;
+  --sheen-glint: #111111;
+  background-color: var(--sheen-base);
+  background-image: linear-gradient(
+    100deg,
+    var(--sheen-base) 40%,
+    var(--sheen-mid) 46%,
+    var(--sheen-glint) 50%,
+    var(--sheen-mid) 54%,
+    var(--sheen-base) 60%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 3.8s linear 1.2s infinite;
+
+  @media (prefers-color-scheme: dark) {
+    --sheen-base: #6e6e6e;
+    --sheen-mid: #a3a3a3;
+    --sheen-glint: #ffffff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-position: 50% 0;
+  }
+}
+
+@keyframes sheen {
+  0%, 8% { background-position: 100% 0; }
+  72%, 100% { background-position: 0% 0; }
+}
+
+/* ── Grain: a faint film-noise overlay ─────────────────────────────── */
+@utility grain {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 160px;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+}
+
+/* Hero wordmark letters rise into place on load */
+@keyframes rise {
+  from { translate: 0 150%; }
+}

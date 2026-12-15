@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { ButtonLink } from '../ui/Button'
-import DotWordmark from '../ui/DotWordmark'
+import DotField from '../ui/DotField'
 import {
   FooterContact,
   FooterElsewhere,
@@ -103,8 +103,8 @@ const Footer = () => {
       </div>
 
       {/* Dotted wordmark: assembles on view, scatters under the cursor */}
-      <DotWordmark
-        text="JIJITH R NAIR"
+      <DotField
+        source={{ text: 'JIJITH R NAIR' }}
         className="mt-[clamp(0.75rem,0.53rem+0.9vw,1.5rem)] aspect-[590/105] w-full text-foreground"
       />
     </footer>

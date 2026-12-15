@@ -3,7 +3,11 @@
 import { useEffect, useRef } from 'react'
 
 type Props = {
-  text: string
+  /** What the dots draw: a word set in the site font, or the opaque pixels of an image. */
+  source: { text: string } | { src: string }
+  /** Image only: where it sits and how much of the box height it fills. */
+  align?: 'center' | 'right'
+  scale?: number
   className?: string
 }
 
@@ -22,11 +26,44 @@ const STAGGER_MS = 600
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
+const loadImage = (src: string) =>
+  new Promise<HTMLImageElement>((resolve, reject) => {
+    const image = new Image()
+    image.onload = () => resolve(image)
+    image.onerror = reject
+    image.src = src
+  })
+
+/** Bounding box of an image's opaque pixels, so transparent padding doesn't count toward its size. */
+const opaqueBounds = (image: HTMLImageElement) => {
+  const c = document.createElement('canvas')
+  c.width = image.naturalWidth
+  c.height = image.naturalHeight
+  const cctx = c.getContext('2d', { willReadFrequently: true })
+  if (!cctx) return { x: 0, y: 0, w: c.width, h: c.height }
+  cctx.drawImage(image, 0, 0)
+  const { data } = cctx.getImageData(0, 0, c.width, c.height)
+  let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0
+  for (let y = 0; y < c.height; y += 2) {
+    for (let x = 0; x < c.width; x += 2) {
+      if (data[(y * c.width + x) * 4 + 3] > 128) {
+        if (x < x0) x0 = x
+        if (x > x1) x1 = x
+        if (y < y0) y0 = y
+        if (y > y1) y1 = y
+      }
+    }
+  }
+  return x1 > x0 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : { x: 0, y: 0, w: c.width, h: c.height }
+}
+
 /**
- * A word drawn as a field of dots. The dots fly in and assemble the first time
- * it scrolls into view, then scatter away from the cursor and drift back.
+ * A word or an image drawn as a field of dots. The dots fly in and assemble the
+ * first time it scrolls into view, then scatter away from the cursor and drift back.
  */
-const DotWordmark = ({ text, className = '' }: Props) => {
+const DotField = ({ source, align = 'center', scale = 0.8, className = '' }: Props) => {
+  const text = 'text' in source ? source.text : null
+  const src = 'src' in source ? source.src : null
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -61,6 +98,9 @@ const DotWordmark = ({ text, className = '' }: Props) => {
     let frame = 0
     const pointer = { x: -9999, y: -9999 }
 
+    let image: HTMLImageElement | null = null
+    let imageBox = { x: 0, y: 0, w: 1, h: 1 }
+
     const readColor = () => {
       color = getComputedStyle(host).color
     }
@@ -76,28 +116,37 @@ const DotWordmark = ({ text, className = '' }: Props) => {
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
-      // Draw the word offscreen at full size, fitted to the box, then sample it on the grid.
+      // Draw the source offscreen at full size, fitted to the box, then sample it on the grid.
       const off = document.createElement('canvas')
       off.width = Math.round(width)
       off.height = Math.round(height)
       const octx = off.getContext('2d', { willReadFrequently: true })
       if (!octx) return
 
-      const { fontFamily } = getComputedStyle(host)
-      const fontFor = (size: number) => `700 ${size}px ${fontFamily}`
-      octx.font = fontFor(100)
-      const metrics = octx.measureText(text)
-      const textHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
-      const size = Math.min((width * 0.98 * 100) / metrics.width, (height * 0.92 * 100) / textHeight)
+      if (image) {
+        const fit = Math.min((height * scale) / imageBox.h, (width * 0.9) / imageBox.w)
+        const w = imageBox.w * fit
+        const h = imageBox.h * fit
+        const inset = parseFloat(getComputedStyle(host).paddingRight) || 0
+        const x = align === 'right' ? width - w - inset : (width - w) / 2
+        octx.drawImage(image, imageBox.x, imageBox.y, imageBox.w, imageBox.h, x, (height - h) / 2, w, h)
+      } else if (text) {
+        const { fontFamily } = getComputedStyle(host)
+        const fontFor = (size: number) => `700 ${size}px ${fontFamily}`
+        octx.font = fontFor(100)
+        const metrics = octx.measureText(text)
+        const textHeight = metrics.actualBoundingBoxAscent + metrics.actualBoundingBoxDescent
+        const size = Math.min((width * 0.98 * 100) / metrics.width, (height * 0.92 * 100) / textHeight)
 
-      octx.font = fontFor(size)
-      octx.fillStyle = '#fff'
-      octx.textAlign = 'center'
-      octx.textBaseline = 'alphabetic'
-      const fitted = octx.measureText(text)
-      const ascent = fitted.actualBoundingBoxAscent
-      const descent = fitted.actualBoundingBoxDescent
-      octx.fillText(text, off.width / 2, (off.height + ascent - descent) / 2)
+        octx.font = fontFor(size)
+        octx.fillStyle = '#fff'
+        octx.textAlign = 'center'
+        octx.textBaseline = 'alphabetic'
+        const fitted = octx.measureText(text)
+        const ascent = fitted.actualBoundingBoxAscent
+        const descent = fitted.actualBoundingBoxDescent
+        octx.fillText(text, off.width / 2, (off.height + ascent - descent) / 2)
+      }
 
       const data = octx.getImageData(0, 0, off.width, off.height).data
       const xs: number[] = []
@@ -201,10 +250,19 @@ const DotWordmark = ({ text, className = '' }: Props) => {
       frame = requestAnimationFrame(step)
     }
 
+    // Listen on the window, not the box: content layered on top would otherwise swallow the events.
     const onPointerMove = (event: PointerEvent) => {
+      if (!visible) return
       const rect = host.getBoundingClientRect()
-      pointer.x = event.clientX - rect.left
-      pointer.y = event.clientY - rect.top
+      const x = event.clientX - rect.left
+      const y = event.clientY - rect.top
+      if (x < -REACH || y < -REACH || x > rect.width + REACH || y > rect.height + REACH) {
+        pointer.x = -9999
+        pointer.y = -9999
+        return
+      }
+      pointer.x = x
+      pointer.y = y
       wake()
     }
 
@@ -238,8 +296,14 @@ const DotWordmark = ({ text, className = '' }: Props) => {
     )
 
     let cancelled = false
-    // The word must be sampled in the site's web font, so wait for fonts first.
-    document.fonts.ready.then(() => {
+    // A word must be sampled in the site's web font, so wait for fonts (or the image) first.
+    const ready = src
+      ? loadImage(src).then((loaded) => {
+          image = loaded
+          imageBox = opaqueBounds(loaded)
+        })
+      : document.fonts.ready
+    ready.then(() => {
       if (cancelled) return
       readColor()
       build()
@@ -247,8 +311,8 @@ const DotWordmark = ({ text, className = '' }: Props) => {
       observer.observe(host)
     })
 
-    host.addEventListener('pointermove', onPointerMove)
-    host.addEventListener('pointerleave', onPointerLeave)
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    document.documentElement.addEventListener('pointerleave', onPointerLeave)
     scheme.addEventListener('change', onSchemeChange)
     window.addEventListener('resize', onResize)
 
@@ -258,12 +322,12 @@ const DotWordmark = ({ text, className = '' }: Props) => {
       cancelAnimationFrame(frame)
       clearTimeout(resizeTimer)
       observer.disconnect()
-      host.removeEventListener('pointermove', onPointerMove)
-      host.removeEventListener('pointerleave', onPointerLeave)
+      window.removeEventListener('pointermove', onPointerMove)
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave)
       scheme.removeEventListener('change', onSchemeChange)
       window.removeEventListener('resize', onResize)
     }
-  }, [text])
+  }, [text, src, align, scale])
 
   return (
     <div ref={hostRef} aria-hidden="true" className={`relative select-none ${className}`}>
@@ -272,4 +336,4 @@ const DotWordmark = ({ text, className = '' }: Props) => {
   )
 }
 
-export default DotWordmark
+export default DotField

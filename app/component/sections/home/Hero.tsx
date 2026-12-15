@@ -1,139 +1,73 @@
 'use client'
 
 import { motion, type Variants } from 'motion/react'
-import type { CSSProperties } from 'react'
 import { ButtonLink } from '../../ui/Button'
+import DotField from '../../ui/DotField'
+import HeroWordmark from './HeroWordmark'
 
-type MarqueeRow = {
-  words: string[]
-  duration: number
-  reverse?: boolean
-  outline?: boolean
-}
+const meta = ['Multimedia & Motion Designer', '5+ years of experience', 'Design · Motion · Branding']
 
-const marquee: MarqueeRow = {
-  words: ['Design', 'Motion', 'Branding', 'Visual', 'Animation', 'Experience'],
-  duration: 320,
-}
+const ease = [0.22, 1, 0.36, 1] as const
 
-const stats = [
-  { value: '5+', label: 'Years of Experience' },
-  { value: 'Design + Motion', label: 'Creative Expertise' },
-]
-
-const ease =[0.22, 1, 0.36, 1] as const
-
-const container: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
-}
-
-const lineReveal: Variants = {
-  hidden: { y: '110%' },
-  show: { y: '0%', transition: { duration: 1, ease } },
-}
-
-const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.8, ease } },
-}
-
-const MarqueeLine = ({ words, duration, reverse, outline }: MarqueeRow) => {
-  const sequence = [...words, ...words]
-
-  return (
-    <div className="flex overflow-hidden whitespace-nowrap">
-      <div
-        className="flex w-max animate-marquee will-change-transform"
-        style={
-          {
-            '--marquee-duration': `${duration}s`,
-            animationDirection: reverse ? 'reverse' : 'normal',
-          } as CSSProperties
-        }
-      >
-        {sequence.map((word, i) => (
-          <span
-            key={i}
-            className={`flex items-center gap-[0.35em] pr-[0.35em] text-[38vw] leading-none font-bold uppercase tracking-tight md:text-[24vw] ${
-              outline ? 'text-outline' : ''
-            }`}
-          >
-            {word}
-            <span className="text-[0.35em]">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  )
+const enter: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: (step: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 1, ease, delay: 0.15 + step * 0.09 },
+  }),
 }
 
 const Hero = () => {
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-80px)] items-center overflow-hidden bg-[#0a0a0a] text-white">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 flex select-none flex-col justify-center text-white/10"
-      >
-        <MarqueeLine {...marquee} />
-      </div>
+    <section className="relative isolate flex min-h-[calc(100svh-80px)] flex-col overflow-clip bg-background text-foreground">
+      <div aria-hidden="true" className="grain absolute inset-0 -z-10" />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(10,10,10,0.85)_0%,rgba(10,10,10,0.4)_55%,transparent_100%)]"
-      />
-
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="main-container flex flex-col items-center py-24 text-center"
-      >
-        <h1 className="text-[clamp(2.5rem,7vw,6.5rem)] leading-[1.05] font-semibold tracking-tight">
-          <span className="block overflow-hidden pb-[0.08em]">
-            <motion.span variants={lineReveal} className="block">
-              Turning Ideas Into
-            </motion.span>
-          </span>
-          <span className="block overflow-hidden pb-[0.08em]">
-            <motion.span variants={lineReveal} className="block text-white/90">
-              Visual Experiences.
-            </motion.span>
-          </span>
-        </h1>
+      <div className="relative flex flex-1 flex-col">
+        {/* The logo mark in dots, scattering under the cursor. Steps back on tablet, hidden on phones. */}
+        <DotField
+          source={{ src: '/Logo/jijithrnair-logo-favicon.png' }}
+          align="right"
+          scale={0.8}
+          className="main-container absolute! inset-0 -z-10 hidden text-foreground md:block md:opacity-35 lg:opacity-100"
+        />
 
         <motion.div
-          variants={fadeUp}
-          className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
+          initial="hidden"
+          animate="show"
+          className="main-container grid flex-1 grid-rows-[auto_1fr_auto] gap-y-[clamp(1.5rem,1.06rem+1.79vw,3rem)] py-[clamp(0.75rem,0.53rem+0.9vw,1.5rem)] md:grid-rows-[1fr_auto_auto]"
         >
-          <ButtonLink href="/portfolio" variant="light">
-            Explore my work
-          </ButtonLink>
-          <ButtonLink href="/contact-me" variant="ghost-light">
-            Hire me
-          </ButtonLink>
-        </motion.div>
-      </motion.div>
+          <motion.ul
+            variants={enter}
+            custom={0}
+            className="flex flex-col gap-1.5 text-sm text-foreground/55 md:-mb-[clamp(0.75rem,0.53rem+0.9vw,1.5rem)] md:flex-row md:flex-wrap md:gap-x-6 md:self-end"
+          >
+            {meta.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </motion.ul>
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.9, ease }}
-        className="absolute inset-x-0 bottom-6 md:bottom-10"
-      >
-        <ul className="main-container flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          {stats.map((stat) => (
-            <li
-              key={stat.label}
-              className="flex items-center gap-2 text-xs md:gap-3 md:text-sm"
-            >
-              <span className="font-semibold text-white">{stat.value}</span>
-              <span aria-hidden="true" className="h-3 w-px bg-white/30" />
-              <span className="text-white/60">{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
+          <motion.h1
+            variants={enter}
+            custom={1}
+            className="self-end text-[clamp(1.875rem,min(1.2rem+1.8vw,4.8svh),3.25rem)] leading-[1.02] font-medium tracking-[-0.05em] text-balance md:w-1/2"
+          >
+            Turning ideas into visual experiences.{' '}
+            <span className="sheen">A multimedia designer crafting motion, video and brand visuals.</span>
+          </motion.h1>
+
+          <motion.div variants={enter} custom={2} className="flex flex-wrap gap-3 self-end">
+            <ButtonLink href="/portfolio" caption="Motion, video & design">
+              Explore my work
+            </ButtonLink>
+            <ButtonLink href="/contact-me" variant="secondary">
+              Hire me
+            </ButtonLink>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      <HeroWordmark text="JIJITH R NAIR" />
     </section>
   )
 }
