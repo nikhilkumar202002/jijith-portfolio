@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import { motion, type Variants } from 'motion/react'
 import type { CSSProperties } from 'react'
-import CvDownloadButton from '../../ui/CvDownloadButton'
 
 type MarqueeRow = {
   words: string[]
@@ -124,7 +123,6 @@ const Hero = () => {
           >
             Hire me
           </Link>
-          <CvDownloadButton className="border-white/30 text-white hover:border-white hover:bg-white hover:text-black" />
         </motion.div>
       </motion.div>
 
