@@ -30,11 +30,15 @@ export type ApiPortfolioCategory = {
   videos_count: number
 }
 
+export type ApiPortfolioMediaType = 'video' | 'image'
+
 export type ApiPortfolioVideo = {
   id: number
   title: string
+  media_type: ApiPortfolioMediaType
   category: { id: number; name: string; slug: string } | null
-  video_url: string
+  video_url: string | null
+  image_url: string | null
   thumbnail_url: string | null
   is_featured: boolean
   sort_order: number

@@ -16,6 +16,14 @@ type Props = {
 const controlClass =
   'flex size-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur transition-colors duration-300 hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white md:size-12'
 
+const mediaClass = 'max-h-full max-w-full rounded-xl bg-black object-contain md:rounded-2xl'
+
+const mediaMotion = {
+  initial: { opacity: 0, scale: 0.96 },
+  animate: { opacity: 1, scale: 1 },
+  transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const },
+}
+
 const noopSubscribe = () => () => {}
 
 const VideoLightbox = ({ items, index, onClose, onChange }: Props) => {
@@ -71,7 +79,7 @@ const VideoLightbox = ({ items, index, onClose, onChange }: Props) => {
             ref={closeRef}
             type="button"
             onClick={onClose}
-            aria-label="Close video"
+            aria-label="Close"
             className={`${controlClass} absolute top-4 right-4 z-10 md:top-6 md:right-6`}
           >
             <X size={22} />
@@ -85,7 +93,7 @@ const VideoLightbox = ({ items, index, onClose, onChange }: Props) => {
                   event.stopPropagation()
                   onChange((index - 1 + items.length) % items.length)
                 }}
-                aria-label="Previous video"
+                aria-label="Previous"
                 className={`${controlClass} absolute top-1/2 left-3 z-10 -translate-y-1/2 md:left-6`}
               >
                 <ChevronLeft size={24} />
@@ -96,7 +104,7 @@ const VideoLightbox = ({ items, index, onClose, onChange }: Props) => {
                   event.stopPropagation()
                   onChange((index + 1) % items.length)
                 }}
-                aria-label="Next video"
+                aria-label="Next"
                 className={`${controlClass} absolute top-1/2 right-3 z-10 -translate-y-1/2 md:right-6`}
               >
                 <ChevronRight size={24} />
@@ -104,20 +112,29 @@ const VideoLightbox = ({ items, index, onClose, onChange }: Props) => {
             </>
           )}
 
-          <motion.video
-            key={project.id}
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(event) => event.stopPropagation()}
-            src={project.video_url}
-            poster={project.thumbnail_url ?? undefined}
-            className="max-h-full max-w-full rounded-xl bg-black md:rounded-2xl"
-            controls
-            autoPlay
-            playsInline
-            aria-label={project.title}
-          />
+          {project.media_type === 'image' ? (
+            <motion.img
+              key={project.id}
+              {...mediaMotion}
+              onClick={(event) => event.stopPropagation()}
+              src={project.image_url ?? project.thumbnail_url ?? undefined}
+              alt={project.title}
+              className={mediaClass}
+            />
+          ) : (
+            <motion.video
+              key={project.id}
+              {...mediaMotion}
+              onClick={(event) => event.stopPropagation()}
+              src={project.video_url ?? undefined}
+              poster={project.thumbnail_url ?? undefined}
+              className={mediaClass}
+              controls
+              autoPlay
+              playsInline
+              aria-label={project.title}
+            />
+          )}
         </motion.div>
       )}
     </AnimatePresence>,

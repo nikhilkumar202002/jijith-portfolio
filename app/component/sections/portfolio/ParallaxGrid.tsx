@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Play } from 'lucide-react'
+import { Expand, Play } from 'lucide-react'
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import type { ApiPortfolioVideo } from '@/app/lib/api'
 import VideoLightbox from './VideoLightbox'
@@ -25,6 +25,9 @@ const useColumnCount = () =>
     () => 3
   )
 
+const mediaClass =
+  'absolute inset-0 h-full w-full scale-[1.18] object-cover transition-[scale] duration-700 group-hover:scale-[1.24] motion-reduce:transform-none!'
+
 const VideoCard = ({
   project,
   index,
@@ -41,7 +44,8 @@ const VideoCard = ({
     target: cardRef,
     offset: ['start end', 'end start'],
   })
-  const videoY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
+  const isImage = project.media_type === 'image'
+  const mediaY = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
 
   const { scrollYProgress: enter } = useScroll({
     target: cardRef,
@@ -83,27 +87,39 @@ const VideoCard = ({
       style={{ scale, rotate, opacity, clipPath }}
       className="group relative aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-900 will-change-transform md:rounded-3xl motion-reduce:transform-none! motion-reduce:opacity-100! motion-reduce:[clip-path:none]!"
     >
-      <motion.video
-        ref={videoRef}
-        style={{ y: videoY }}
-        className="absolute inset-0 h-full w-full scale-[1.18] object-cover transition-[scale] duration-700 group-hover:scale-[1.24] motion-reduce:transform-none!"
-        src={project.video_url}
-        poster={project.thumbnail_url ?? undefined}
-        muted
-        loop
-        playsInline
-        preload="none"
-        aria-hidden="true"
-      />
+      {isImage ? (
+        <motion.img
+          style={{ y: mediaY }}
+          className={mediaClass}
+          src={project.image_url ?? project.thumbnail_url ?? undefined}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          aria-hidden="true"
+        />
+      ) : (
+        <motion.video
+          ref={videoRef}
+          style={{ y: mediaY }}
+          className={mediaClass}
+          src={project.video_url ?? undefined}
+          poster={project.thumbnail_url ?? undefined}
+          muted
+          loop
+          playsInline
+          preload="none"
+          aria-hidden="true"
+        />
+      )}
 
       <button
         type="button"
         onClick={() => onOpen(index)}
-        aria-label={`Play ${project.title} full screen`}
+        aria-label={`${isImage ? 'View' : 'Play'} ${project.title} full screen`}
         className="absolute inset-0 z-10 flex cursor-pointer items-center justify-center focus-visible:outline-none"
       >
         <span className="flex size-14 scale-90 items-center justify-center rounded-full bg-white/20 text-white opacity-0 backdrop-blur-md transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100 md:size-16">
-          <Play size={22} fill="currentColor" className="translate-x-0.5" />
+          {isImage ? <Expand size={22} /> : <Play size={22} fill="currentColor" className="translate-x-0.5" />}
         </span>
       </button>
     </motion.article>

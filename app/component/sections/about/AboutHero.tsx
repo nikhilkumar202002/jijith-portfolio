@@ -32,22 +32,33 @@ const ReelsMarquee = ({ videos }: { videos: ApiPortfolioVideo[] }) => (
       className="flex w-max animate-marquee gap-3 pr-3 group-hover:[animation-play-state:paused] md:gap-5 md:pr-5"
       style={{ ['--marquee-duration' as string]: '45s' }}
     >
-      {[...videos, ...videos].map(({ id, title, video_url, thumbnail_url }, i) => (
+      {[...videos, ...videos].map(({ id, title, media_type, video_url, image_url, thumbnail_url }, i) => (
         <div
           key={`${id}-${i}`}
           className="relative aspect-[9/16] w-[150px] shrink-0 overflow-hidden rounded-2xl bg-neutral-900 md:w-[210px] md:rounded-3xl"
         >
-          <video
-            className="h-full w-full object-cover"
-            src={video_url}
-            poster={thumbnail_url ?? undefined}
-            title={title}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
+          {media_type === 'image' ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              className="h-full w-full object-cover"
+              src={image_url ?? thumbnail_url ?? undefined}
+              alt={title}
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <video
+              className="h-full w-full object-cover"
+              src={video_url ?? undefined}
+              poster={thumbnail_url ?? undefined}
+              title={title}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            />
+          )}
         </div>
       ))}
     </div>
