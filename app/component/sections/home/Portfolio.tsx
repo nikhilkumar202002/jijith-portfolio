@@ -1,12 +1,11 @@
 'use client'
 
-import Link from 'next/link'
 import { useRef } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { usePortfolio } from '@/app/lib/hooks'
 import ParallaxGrid from '../portfolio/ParallaxGrid'
 import PortfolioStatus from '../portfolio/PortfolioStatus'
+import { ButtonLink } from '../../ui/Button'
 
 const HOME_LIMIT = 6
 
@@ -87,16 +86,7 @@ const Portfolio = () => {
       </div>
 
       <div className="main-container flex justify-center">
-        <Link
-          href="/portfolio"
-          className="group inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 font-medium text-background transition-transform duration-300 hover:scale-[1.03]"
-        >
-          View more creatives
-          <ArrowUpRight
-            size={18}
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </Link>
+        <ButtonLink href="/portfolio">View more creatives</ButtonLink>
       </div>
     </section>
   )

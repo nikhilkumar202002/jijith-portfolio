@@ -1,130 +1,103 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { motion } from 'motion/react'
 import { CONTACT_EMAIL, socialLinks } from '@/app/data/contact'
+import { API_ENDPOINTS } from '@/app/lib/api'
 import { useServices, useSettings } from '@/app/lib/hooks'
 
-const linkClass = 'group inline-flex items-center gap-1.5 text-white/60 transition-colors duration-300 hover:text-white'
+export const footerLinkClass = 'footer-link transition-colors duration-150 hover:text-foreground'
 
-const LinkArrow = () => (
-  <ArrowUpRight
-    size={14}
-    className="-translate-x-1 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-  />
-)
+const ease = [0.22, 1, 0.36, 1] as const
 
 const useContact = () => {
   const { data: settings } = useSettings()
-  return { email: settings?.email || CONTACT_EMAIL, phone: settings?.phone ?? null }
+  return {
+    email: settings?.email || CONTACT_EMAIL,
+    phone: settings?.phone ?? null,
+    hasCv: Boolean(settings?.cv_url),
+  }
 }
 
-export const FooterEmail = () => {
-  const { email } = useContact()
-
-  return (
-    <a
-      href={`mailto:${email}`}
-      className="group relative inline-flex max-w-full items-center gap-3 text-[clamp(1.1rem,2.6vw,2rem)] font-medium break-all text-white/80 transition-colors duration-300 hover:text-white"
-    >
-      {email}
-      <ArrowUpRight
-        className="size-[1em] shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-      />
-      <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white transition-transform duration-500 group-hover:scale-x-100" />
-    </a>
-  )
-}
-
-export const FooterSocials = () => {
-  const { email } = useContact()
-
-  return (
-    <ul className="flex gap-3">
-      {socialLinks.map(({ label, href, icon: Icon }) => {
-        const url = label === 'Email' ? `mailto:${email}` : href
-        const external = url.startsWith('http')
-        return (
-          <li key={label}>
-            <a
-              href={url}
-              aria-label={label}
-              title={label}
-              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 text-white/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-black"
-            >
-              <Icon size={17} />
-            </a>
-          </li>
-        )
-      })}
-    </ul>
-  )
-}
+/** Two-line headline (one line each, never wrapping) whose lines slide up out of a mask when the footer scrolls into view. */
+export const FooterHeadline = ({ lines }: { lines: { text: string; soft?: boolean }[] }) => (
+  <motion.h2
+    initial="hidden"
+    whileInView="show"
+    viewport={{ once: true, amount: 0.6 }}
+    aria-label={lines.map((line) => line.text).join(' ')}
+    className="text-[clamp(1.75rem,7.4vw,5.0625rem)] leading-[0.95] font-medium tracking-[-0.05em] whitespace-nowrap"
+  >
+    {lines.map(({ text, soft }, i) => (
+      <span key={text} aria-hidden="true" className="-mb-[0.08em] block overflow-clip pb-[0.08em]">
+        <motion.span
+          variants={{
+            hidden: { y: '105%' },
+            show: { y: '0%', transition: { duration: 1, ease, delay: i * 0.09 } },
+          }}
+          className={`block motion-reduce:transform-none! ${soft ? 'text-foreground/45' : ''}`}
+        >
+          {text}
+        </motion.span>
+      </span>
+    ))}
+  </motion.h2>
+)
 
 export const FooterServices = () => {
   const { data: services } = useServices()
 
-  return (
-    <ul className="space-y-3 text-sm">
-      {services?.length ? (
-        services.map(({ slug, name, anchor }) => (
-          <li key={slug}>
-            <Link href={anchor} className={linkClass}>
-              {name}
-              <LinkArrow />
-            </Link>
-          </li>
-        ))
-      ) : (
-        <li>
-          <Link href="/services" className={linkClass}>
-            All services
-            <LinkArrow />
-          </Link>
-        </li>
-      )}
-    </ul>
-  )
+  if (!services?.length) {
+    return (
+      <Link href="/services" className={footerLinkClass}>
+        All services
+      </Link>
+    )
+  }
+
+  return services.map(({ slug, name, anchor }) => (
+    <Link key={slug} href={anchor} className={footerLinkClass}>
+      {name}
+    </Link>
+  ))
 }
 
-export const FooterContactList = () => {
-  const { email, phone } = useContact()
+export const FooterElsewhere = () => {
+  const { email } = useContact()
+
+  return socialLinks.map(({ label, href }) => {
+    const url = label === 'Email' ? `mailto:${email}` : href
+    return (
+      <a
+        key={label}
+        href={url}
+        {...(url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        className={footerLinkClass}
+      >
+        {label}
+      </a>
+    )
+  })
+}
+
+export const FooterContact = () => {
+  const { email, phone, hasCv } = useContact()
 
   return (
-    <ul className="space-y-3 text-sm">
-      <li>
-        <a href={`mailto:${email}`} className={`${linkClass} break-all`}>
-          {email}
-        </a>
-      </li>
+    <>
+      <a href={`mailto:${email}`} className={`${footerLinkClass} break-all`}>
+        {email}
+      </a>
       {phone && (
-        <li>
-          <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className={linkClass}>
-            {phone}
-          </a>
-        </li>
+        <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className={footerLinkClass}>
+          {phone}
+        </a>
       )}
-    </ul>
+      {hasCv && (
+        <a href={API_ENDPOINTS.cvDownload} download className={footerLinkClass}>
+          Download CV
+        </a>
+      )}
+    </>
   )
 }
-
-export const BackToTop = () => (
-  <button
-    type="button"
-    onClick={() =>
-      window.scrollTo({
-        top: 0,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      })
-    }
-    className="group inline-flex items-center gap-2 text-white/60 transition-colors duration-300 hover:text-white"
-  >
-    Back to top
-    <span className="flex size-8 items-center justify-center rounded-full border border-white/15 transition-all duration-300 group-hover:border-white group-hover:bg-white group-hover:text-black">
-      <ArrowUp size={14} className="transition-transform duration-300 group-hover:-translate-y-0.5" />
-    </span>
-  </button>
-)
-
-export { linkClass, LinkArrow }

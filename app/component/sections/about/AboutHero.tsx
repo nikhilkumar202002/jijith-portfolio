@@ -98,7 +98,7 @@ const AboutHero = () => {
         </h1>
 
         <motion.div variants={fadeUp} className="mt-10 min-h-[54px]">
-          <CvDownloadButton className="border-white/30 text-white hover:border-white hover:bg-white hover:text-black" />
+          <CvDownloadButton variant="ghost-light" />
         </motion.div>
       </motion.div>
 

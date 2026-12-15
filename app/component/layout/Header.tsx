@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import ServicesMenu from './ServicesMenu'
+import { ButtonLink } from '../ui/Button'
 
 const navLinks = [
   { label: 'Portfolio', href: '/portfolio' },
@@ -48,12 +49,9 @@ const Header = () => {
           </ul>
         </nav>
 
-        <Link
-          href="/contact-me"
-          className="rounded-full bg-foreground px-6 py-2.5 text-background transition-opacity hover:opacity-80"
-        >
+        <ButtonLink href="/contact-me" size="compact">
           Let&apos;s Talk
-        </Link>
+        </ButtonLink>
       </div>
     </header>
   )

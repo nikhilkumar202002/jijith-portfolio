@@ -1,11 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { serviceIcon } from '@/app/data/serviceIcons'
 import { useServices } from '@/app/lib/hooks'
+import { ButtonLink } from '../../ui/Button'
 
 const PIN_QUERY = '(min-width: 768px)'
 
@@ -75,16 +74,7 @@ const Services = () => {
               Combining creativity, technology and strategic thinking to deliver visual
               content that captures attention and strengthens brand communication.
             </p>
-            <Link
-              href="/services"
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 font-medium text-background transition-transform duration-300 hover:scale-[1.03]"
-            >
-              View all services
-              <ArrowUpRight
-                size={18}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
+            <ButtonLink href="/services">View all services</ButtonLink>
           </div>
         </div>
 

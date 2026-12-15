@@ -5,6 +5,7 @@ import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { CONTACT_EMAIL, socialLinks } from '@/app/data/contact'
 import { useServices, useSettings } from '@/app/lib/hooks'
+import { Button } from '../../ui/Button'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -163,16 +164,9 @@ const ContactSection = () => {
             />
           </label>
 
-          <button
-            type="submit"
-            className="group mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-foreground px-7 py-3.5 font-medium text-background transition-transform duration-300 hover:scale-[1.03]"
-          >
+          <Button type="submit" className="mt-2 w-fit">
             Send message
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </button>
+          </Button>
 
           <p aria-live="polite" className="text-sm text-foreground/60">
             {sent

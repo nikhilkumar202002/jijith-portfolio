@@ -1,11 +1,11 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect } from 'react'
 import { motion } from 'motion/react'
-import { ArrowUpRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { serviceIcon } from '@/app/data/serviceIcons'
 import { useServices } from '@/app/lib/hooks'
+import { ButtonLink } from '../../ui/Button'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -124,16 +124,9 @@ const ServiceList = () => {
                   )}
 
                   <div className="border-t border-foreground/10 pt-6">
-                    <Link
-                      href="/contact-me"
-                      className="group/cta inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-transform duration-300 hover:scale-[1.03]"
-                    >
+                    <ButtonLink href="/contact-me" size="compact" className="w-fit shrink-0">
                       Start a project
-                      <ArrowUpRight
-                        size={16}
-                        className="transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5"
-                      />
-                    </Link>
+                    </ButtonLink>
                   </div>
                 </div>
               </div>

@@ -1,5 +1,4 @@
-import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { ButtonLink } from '../../ui/Button'
 
 const Cta = () => {
   return (
@@ -35,22 +34,12 @@ const Cta = () => {
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
-          <Link
-            href="/portfolio"
-            className="group inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
-          >
+          <ButtonLink href="/portfolio" variant="light">
             Explore my work
-            <ArrowUpRight
-              size={18}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
-          <Link
-            href="/contact-me"
-            className="inline-flex items-center gap-2 rounded-full border border-white/40 px-7 py-3.5 font-medium text-white transition-colors duration-300 hover:border-white hover:bg-white hover:text-black"
-          >
+          </ButtonLink>
+          <ButtonLink href="/contact-me" variant="ghost-light">
             Let&apos;s Talk
-          </Link>
+          </ButtonLink>
         </div>
       </div>
     </section>

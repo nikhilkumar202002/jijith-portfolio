@@ -298,11 +298,3 @@ body {
   }
 }
 
-/* ── Dotted wordmark ───────────────────────────────────────────────── */
-@utility text-dotted {
-  color: transparent;
-  background-image: radial-gradient(circle, var(--dot-color, var(--foreground)) 0 1.1px, transparent 1.5px);
-  background-size: 5px 5px;
-  -webkit-background-clip: text;
-  background-clip: text;
-}

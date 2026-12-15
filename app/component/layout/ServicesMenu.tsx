@@ -3,9 +3,10 @@
 import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { serviceIcon } from '@/app/data/serviceIcons'
 import { useServices } from '@/app/lib/hooks'
+import { ButtonLink } from '../ui/Button'
 
 const CLOSE_DELAY = 150
 
@@ -139,17 +140,15 @@ const ServicesMenu = () => {
                     Let&apos;s craft something memorable together.
                   </p>
                 </div>
-                <Link
+                <ButtonLink
                   href="/contact-me"
                   onClick={() => setOpen(false)}
-                  className="group mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-background px-5 py-2.5 text-sm font-medium text-foreground"
+                  variant="inverse"
+                  size="compact"
+                  className="mt-8 w-fit"
                 >
                   Start a project
-                  <ArrowUpRight
-                    size={16}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </Link>
+                </ButtonLink>
               </div>
             </div>
           </motion.div>
