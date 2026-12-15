@@ -1,11 +1,10 @@
 'use client'
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useState, type FormEvent } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react'
 import { CONTACT_EMAIL, socialLinks } from '@/app/data/contact'
-import { getSettings } from '@/app/lib/api'
-import { useServices } from '@/app/lib/hooks'
+import { useServices, useSettings } from '@/app/lib/hooks'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
@@ -14,25 +13,10 @@ const fieldClass =
 
 const ContactSection = () => {
   const [sent, setSent] = useState(false)
-  const [email, setEmail] = useState(CONTACT_EMAIL)
-  const [phone, setPhone] = useState<string | null>(null)
   const { data: services } = useServices()
-
-  useEffect(() => {
-    const controller = new AbortController()
-    const { signal } = controller
-
-    getSettings({ signal })
-      .then((settings) => {
-        if (settings.email) setEmail(settings.email)
-        setPhone(settings.phone)
-      })
-      .catch((error) => {
-        if (!signal.aborted) console.error('Failed to load contact settings', error)
-      })
-
-    return () => controller.abort()
-  }, [])
+  const { data: settings } = useSettings()
+  const email = settings?.email || CONTACT_EMAIL
+  const phone = settings?.phone ?? null
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
