@@ -37,6 +37,7 @@ const Letter = ({
     <span className="relative inline-block overflow-clip pt-[0.04em] last:pr-[0.05em]">
       {/* Rises into place on load, then slides up and out as the hero scrolls away… */}
       <motion.span
+        data-intro
         style={{ y: outY, animationDelay: `${300 + index * 75}ms` }}
         className="inline-block animate-[rise_1.6s_cubic-bezier(0.22,1,0.36,1)_both] will-change-transform motion-reduce:animate-none"
       >

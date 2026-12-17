@@ -4,6 +4,7 @@ import { motion, type Variants } from 'motion/react'
 import { ButtonLink } from '../../ui/Button'
 import DotField from '../../ui/DotField'
 import HeroWordmark from './HeroWordmark'
+import { usePreloaderDone } from '../../ui/Preloader'
 
 const meta = ['Multimedia & Motion Designer', '5+ years of experience', 'Design · Motion · Branding']
 
@@ -19,6 +20,8 @@ const enter: Variants = {
 }
 
 const Hero = () => {
+  const ready = usePreloaderDone()
+
   return (
     <section className="relative isolate flex min-h-[calc(100svh-80px)] flex-col overflow-clip bg-background text-foreground">
       <div aria-hidden="true" className="grain absolute inset-0 -z-10" />
@@ -34,7 +37,7 @@ const Hero = () => {
 
         <motion.div
           initial="hidden"
-          animate="show"
+          animate={ready ? 'show' : 'hidden'}
           className="main-container grid flex-1 grid-rows-[auto_1fr_auto] gap-y-[clamp(1.5rem,1.06rem+1.79vw,3rem)] py-[clamp(0.75rem,0.53rem+0.9vw,1.5rem)] md:grid-rows-[1fr_auto_auto]"
         >
           <motion.ul

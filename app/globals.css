@@ -350,3 +350,12 @@ body {
 @keyframes rise {
   from { translate: 0 150%; }
 }
+
+/* ── Preloader: hold scroll and page intros until the curtain lifts ── */
+html[data-preloading] {
+  overflow: hidden;
+}
+
+html[data-preloading] [data-intro] {
+  animation-play-state: paused;
+}

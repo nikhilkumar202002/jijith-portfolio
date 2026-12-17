@@ -3,6 +3,7 @@ import { Google_Sans, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "./component/layout/Header";
 import Footer from "./component/layout/Footer";
+import Preloader from "./component/ui/Preloader";
 
 const googleSans = Google_Sans({
   variable: "--font-google-sans",
@@ -35,9 +36,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-preloading=""
       className={`${googleSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col overflow-x-clip">
+        <noscript>
+          <style>{`[data-preloader]{display:none!important}html[data-preloading]{overflow:auto!important}`}</style>
+        </noscript>
+        <Preloader />
         <Header />
         {children}
         <Footer />
