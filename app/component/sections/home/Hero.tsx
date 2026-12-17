@@ -32,6 +32,7 @@ const Hero = () => {
           source={{ src: '/Logo/jijithrnair-logo-favicon.png' }}
           align="right"
           scale={0.8}
+          play={ready}
           className="main-container absolute! inset-0 -z-10 hidden text-foreground md:block md:opacity-35 lg:opacity-100"
         />
 

@@ -8,6 +8,8 @@ type Props = {
   /** Image only: where it sits and how much of the box height it fills. */
   align?: 'center' | 'right'
   scale?: number
+  /** Hold the fly-in until this turns true (e.g. until a preloader has lifted). */
+  play?: boolean
   className?: string
 }
 
@@ -61,11 +63,13 @@ const opaqueBounds = (image: HTMLImageElement) => {
  * A word or an image drawn as a field of dots. The dots fly in and assemble the
  * first time it scrolls into view, then scatter away from the cursor and drift back.
  */
-const DotField = ({ source, align = 'center', scale = 0.8, className = '' }: Props) => {
+const DotField = ({ source, align = 'center', scale = 0.8, play = true, className = '' }: Props) => {
   const text = 'text' in source ? source.text : null
   const src = 'src' in source ? source.src : null
   const hostRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const playRef = useRef(play)
+  const startRef = useRef<(() => void) | null>(null)
 
   useEffect(() => {
     const host = hostRef.current
@@ -94,6 +98,7 @@ const DotField = ({ source, align = 'center', scale = 0.8, className = '' }: Pro
     let visible = false
     let running = false
     let assembled = reduced
+    let allowed = playRef.current
     let formAt = -1
     let frame = 0
     const pointer = { x: -9999, y: -9999 }
@@ -286,11 +291,21 @@ const DotField = ({ source, align = 'center', scale = 0.8, className = '' }: Pro
       }, 200)
     }
 
+    // Start the fly-in once the field is on screen and allowed to play.
+    const tryForm = () => {
+      if (allowed && visible && !assembled && formAt < 0 && count) formAt = performance.now()
+      if (visible) wake()
+    }
+
+    startRef.current = () => {
+      allowed = true
+      tryForm()
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting
-        if (visible && !assembled && formAt < 0 && count) formAt = performance.now()
-        if (visible) wake()
+        tryForm()
       },
       { threshold: 0.35 }
     )
@@ -318,6 +333,7 @@ const DotField = ({ source, align = 'center', scale = 0.8, className = '' }: Pro
 
     return () => {
       cancelled = true
+      startRef.current = null
       running = false
       cancelAnimationFrame(frame)
       clearTimeout(resizeTimer)
@@ -328,6 +344,11 @@ const DotField = ({ source, align = 'center', scale = 0.8, className = '' }: Pro
       window.removeEventListener('resize', onResize)
     }
   }, [text, src, align, scale])
+
+  useEffect(() => {
+    playRef.current = play
+    if (play) startRef.current?.()
+  }, [play])
 
   return (
     <div ref={hostRef} aria-hidden="true" className={`relative select-none ${className}`}>

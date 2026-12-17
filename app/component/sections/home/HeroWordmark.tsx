@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
+import { usePreloaderDone } from '../../ui/Preloader'
 
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
@@ -23,11 +24,13 @@ const Letter = ({
   index,
   scrollY,
   reduced,
+  ready,
 }: {
   char: string
   index: number
   scrollY: MotionValue<number>
   reduced: boolean
+  ready: boolean
 }) => {
   const outY = useTransform(scrollY, (v) => (reduced ? '0%' : `${letterProgress(v, index) * -150}%`))
   const inY = useTransform(scrollY, (v) => (reduced ? '150%' : `${(1 - letterProgress(v, index)) * 150}%`))
@@ -37,9 +40,15 @@ const Letter = ({
     <span className="relative inline-block overflow-clip pt-[0.04em] last:pr-[0.05em]">
       {/* Rises into place on load, then slides up and out as the hero scrolls away… */}
       <motion.span
-        data-intro
-        style={{ y: outY, animationDelay: `${300 + index * 75}ms` }}
-        className="inline-block animate-[rise_1.6s_cubic-bezier(0.22,1,0.36,1)_both] will-change-transform motion-reduce:animate-none"
+        style={{
+          y: outY,
+          // Held below the row until the preloader has lifted, then rises in.
+          translate: ready || reduced ? undefined : '0 150%',
+          animationDelay: `${150 + index * 75}ms`,
+        }}
+        className={`inline-block will-change-transform ${
+          ready && !reduced ? 'animate-[rise_1.6s_cubic-bezier(0.22,1,0.36,1)_both]' : ''
+        }`}
       >
         {glyph}
       </motion.span>
@@ -57,6 +66,7 @@ const HeroWordmark = ({ text }: { text: string }) => {
   const [fontSize, setFontSize] = useState<number | null>(null)
   const { scrollY } = useScroll()
   const reduced = useReducedMotion() ?? false
+  const ready = usePreloaderDone()
 
   // Size the word so its letters exactly span the row, re-fitting when the row or the font changes.
   useLayoutEffect(() => {
@@ -98,7 +108,7 @@ const HeroWordmark = ({ text }: { text: string }) => {
         className="flex justify-between overflow-clip py-[clamp(0.75rem,0.53rem+0.9vw,1.5rem)] leading-[0.74] font-medium tracking-[-0.05em] whitespace-nowrap select-none"
       >
         {[...text].map((char, i) => (
-          <Letter key={i} char={char} index={i} scrollY={scrollY} reduced={reduced} />
+          <Letter key={i} char={char} index={i} scrollY={scrollY} reduced={reduced} ready={ready} />
         ))}
       </div>
       <hr className="border-foreground/12" />
